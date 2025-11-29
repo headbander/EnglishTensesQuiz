@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Tenses Quiz - Klasse 7</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #6B73FF 0%, #000DFF 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #6B73FF 0%, #000DFF 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .progress-container {
+            background: white;
+            padding: 20px 40px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .progress-bar {
+            background: #e9ecef;
+            height: 25px;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #6B73FF 0%, #000DFF 100%);
+            height: 100%;
+            border-radius: 15px;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            padding-left: 10px;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .info-box {
+            background: #f0f4ff;
+            border-left: 4px solid #6B73FF;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+        }
+
+        .info-box h3 {
+            color: #6B73FF;
+            margin-bottom: 10px;
+        }
+
+        .signal-words {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .signal-word-item {
+            background: white;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+
+        .signal-word-item strong {
+            color: #6B73FF;
+        }
+
+        .question {
+            background: #f8f9fa;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+
+        .question:hover {
+            border-color: #6B73FF;
+            box-shadow: 0 4px 12px rgba(107, 115, 255, 0.15);
+        }
+
+        .question.correct {
+            border-color: #28a745;
+            background: #d4edda;
+        }
+
+        .question.incorrect {
+            border-color: #dc3545;
+            background: #f8d7da;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .question-number {
+            font-weight: bold;
+            color: #6B73FF;
+            font-size: 0.95em;
+        }
+
+        .question-type {
+            background: #6B73FF;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85em;
+        }
+
+        .question-text {
+            font-size: 1.15em;
+            margin-bottom: 15px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .question-text .blank {
+            display: inline-block;
+            min-width: 150px;
+            padding: 2px 8px;
+            border-bottom: 2px solid #6B73FF;
+            font-weight: bold;
+            color: #6B73FF;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+        }
+
+        .option {
+            position: relative;
+        }
+
+        .option input[type="radio"] {
+            display: none;
+        }
+
+        .option label {
+            display: block;
+            padding: 14px 18px;
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .option label:hover {
+            border-color: #6B73FF;
+            background: #f0f4ff;
+            transform: translateY(-2px);
+        }
+
+        .option input[type="radio"]:checked + label {
+            background: #6B73FF;
+            color: white;
+            border-color: #6B73FF;
+        }
+
+        .question.correct .option input[type="radio"]:checked + label {
+            background: #28a745;
+            border-color: #28a745;
+        }
+
+        .question.incorrect .option input[type="radio"]:checked + label {
+            background: #dc3545;
+            border-color: #dc3545;
+        }
+
+        .question.incorrect .option label.correct-answer {
+            border: 2px solid #28a745;
+            background: #d4edda;
+            color: #155724;
+            font-weight: bold;
+        }
+
+        .hint {
+            background: #fff3cd;
+            border-left: 3px solid #ffc107;
+            padding: 10px 15px;
+            margin-top: 10px;
+            border-radius: 5px;
+            font-size: 0.9em;
+            color: #856404;
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 0.95em;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .feedback strong {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1.05em;
+        }
+
+        .feedback .explanation {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            flex: 1;
+            min-width: 180px;
+            padding: 16px 32px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6B73FF 0%, #000DFF 100%);
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(107, 115, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .result-box {
+            background: linear-gradient(135deg, #6B73FF 0%, #000DFF 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 30px;
+            display: none;
+        }
+
+        .result-box.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-box h2 {
+            font-size: 2.2em;
+            margin-bottom: 20px;
+        }
+
+        .score-display {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .score-item {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 12px;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .score-item-value {
+            font-size: 3em;
+            font-weight: bold;
+            display: block;
+        }
+
+        .score-item-label {
+            font-size: 1em;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        .result-bar {
+            background: rgba(255,255,255,0.3);
+            height: 35px;
+            border-radius: 18px;
+            overflow: hidden;
+            margin: 25px 0;
+        }
+
+        .result-fill {
+            background: linear-gradient(90deg, #28a745 0%, #20c997 100%);
+            height: 100%;
+            border-radius: 18px;
+            transition: width 0.8s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .rating {
+            font-size: 1.4em;
+            margin-top: 15px;
+        }
+
+        .emoji {
+            font-size: 4em;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 1.6em;
+            }
+
+            .options {
+                grid-template-columns: 1fr;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                min-width: 100%;
+            }
+
+            .score-display {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 English Tenses Quiz</h1>
+            <p>Klasse 7 - Teste dein Wissen über die englischen Zeitformen!</p>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-info">
+                <span id="progress-text">Frage 0 von 30</span>
+                <span id="score-text">Punkte: 0</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill" style="width: 0%;">0%</div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="info-box">
+                <h3>📖 Signalwörter-Übersicht</h3>
+                <div class="signal-words">
+                    <div class="signal-word-item"><strong>Simple Present:</strong> always, often, usually, never, every day</div>
+                    <div class="signal-word-item"><strong>Present Progressive:</strong> now, right now, at the moment, Look!, Listen!</div>
+                    <div class="signal-word-item"><strong>Simple Past:</strong> yesterday, last week, ago, in 2020</div>
+                    <div class="signal-word-item"><strong>Past Progressive:</strong> while, when, at 5 pm yesterday</div>
+                    <div class="signal-word-item"><strong>Present Perfect:</strong> just, already, yet, ever, never, since, for</div>
+                    <div class="signal-word-item"><strong>Will-Future:</strong> tomorrow, next week, I think, probably</div>
+                    <div class="signal-word-item"><strong>Going-to-Future:</strong> (plans) tomorrow, next week, Look! (evidence)</div>
+                </div>
+            </div>
+
+            <div id="questions-container">
+                <!-- Questions will be inserted here by JavaScript -->
+            </div>
+
+            <div class="buttons">
+                <button class="btn btn-primary" id="check-btn" onclick="checkAnswers()">✓ Auswerten</button>
+                <button class="btn btn-secondary" onclick="resetQuiz()">↻ Neu starten</button>
+            </div>
+
+            <div class="result-box" id="result-box">
+                <div class="emoji" id="result-emoji">🎉</div>
+                <h2>Dein Ergebnis:</h2>
+                <div class="score-display">
+                    <div class="score-item">
+                        <span class="score-item-value" id="correct-count">0</span>
+                        <span class="score-item-label">Richtig</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-item-value" id="incorrect-count">0</span>
+                        <span class="score-item-label">Falsch</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-item-value" id="percentage">0%</span>
+                        <span class="score-item-label">Prozent</span>
+                    </div>
+                </div>
+                <div class="result-bar">
+                    <div class="result-fill" id="result-fill" style="width: 0%;">0%</div>
+                </div>
+                <div class="rating" id="rating">Sehr gut!</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            // LEVEL 1: EINFACHE AUFGABEN (1-10)
+            {
+                id: 1,
+                type: "Fill-in",
+                text: "I ___ (play) football every Saturday.",
+                options: ["play", "plays", "am playing", "played"],
+                correct: "play",
+                hint: "Signalwort: every Saturday → Gewohnheit",
+                explanation: "Bei Gewohnheiten und regelmäßigen Handlungen verwenden wir das Simple Present. 'Every Saturday' zeigt, dass dies eine Gewohnheit ist. Bei 'I/you/we/they' verwenden wir die Grundform des Verbs ohne -s."
+            },
+            {
+                id: 2,
+                type: "Fill-in",
+                text: "She ___ (watch) TV right now.",
+                options: ["watches", "is watching", "watched", "has watched"],
+                correct: "is watching",
+                hint: "Signalwort: right now → jetzt gerade",
+                explanation: "'Right now' bedeutet 'genau jetzt' und zeigt, dass die Handlung JETZT gerade passiert. Dafür verwenden wir das Present Progressive (am/is/are + Verb-ing). Bei 'she' verwenden wir 'is watching'."
+            },
+            {
+                id: 3,
+                type: "Fill-in",
+                text: "We ___ (go) to the cinema yesterday.",
+                options: ["go", "went", "have gone", "are going"],
+                correct: "went",
+                hint: "Signalwort: yesterday → Vergangenheit",
+                explanation: "'Yesterday' zeigt, dass die Handlung in der Vergangenheit abgeschlossen ist. Dafür verwenden wir das Simple Past. 'Go' ist ein unregelmäßiges Verb: go → went → gone. Die Simple Past Form ist 'went'."
+            },
+            {
+                id: 4,
+                type: "Fill-in",
+                text: "They ___ (visit) Paris next summer.",
+                options: ["visit", "visited", "will visit", "are visiting"],
+                correct: "will visit",
+                hint: "Signalwort: next summer → Zukunft",
+                explanation: "'Next summer' liegt in der Zukunft. Für zukünftige Handlungen verwenden wir das Will-Future (will + Grundform des Verbs). 'Will visit' ist richtig, weil es eine Vorhersage oder einen Plan für die Zukunft ausdrückt."
+            },
+            {
+                id: 5,
+                type: "Fill-in",
+                text: "I ___ (just/finish) my homework.",
+                options: ["just finish", "have just finished", "just finished", "am just finishing"],
+                correct: "have just finished",
+                hint: "Signalwort: just → gerade eben abgeschlossen",
+                explanation: "'Just' ist ein typisches Signalwort für das Present Perfect. Es bedeutet, dass etwas gerade eben abgeschlossen wurde und noch Bezug zur Gegenwart hat. Form: have/has + past participle (finish → finished)."
+            },
+            {
+                id: 6,
+                type: "Fill-in",
+                text: "He ___ (read) a book when I called him.",
+                options: ["reads", "read", "was reading", "has read"],
+                correct: "was reading",
+                hint: "Signalwort: when → unterbrochene Handlung",
+                explanation: "'When I called' unterbricht die Handlung 'reading'. Für eine Handlung, die in der Vergangenheit gerade im Gange war und unterbrochen wurde, verwenden wir das Past Progressive (was/were + Verb-ing)."
+            },
+            {
+                id: 7,
+                type: "Fill-in",
+                text: "The sun ___ (rise) in the east.",
+                options: ["rises", "is rising", "rose", "has risen"],
+                correct: "rises",
+                hint: "Allgemeine Wahrheit / Fakt",
+                explanation: "Dies ist eine allgemeine Wahrheit oder ein Fakt, der immer gilt. Für Fakten, die immer wahr sind, verwenden wir das Simple Present. Bei 'the sun' (3. Person Singular) fügen wir -s hinzu: rises."
+            },
+            {
+                id: 8,
+                type: "Fill-in",
+                text: "Look! It ___ (rain).",
+                options: ["rains", "is raining", "rained", "has rained"],
+                correct: "is raining",
+                hint: "Signalwort: Look! → genau jetzt",
+                explanation: "'Look!' ist ein Signalwort für das Present Progressive. Es lenkt die Aufmerksamkeit auf etwas, das JETZT gerade passiert. Wir verwenden: is/am/are + Verb-ing. 'It is raining' ist richtig."
+            },
+            {
+                id: 9,
+                type: "Fill-in",
+                text: "She ___ (live) in Berlin for five years.",
+                options: ["lives", "has lived", "lived", "is living"],
+                correct: "has lived",
+                hint: "Signalwort: for → Zeitraum bis jetzt",
+                explanation: "'For five years' zeigt einen Zeitraum, der bis JETZT andauert. Sie wohnt immer noch in Berlin. Dafür verwenden wir das Present Perfect (have/has + past participle). 'Has lived' zeigt, dass sie vor 5 Jahren begonnen hat und immer noch dort wohnt."
+            },
+            {
+                id: 10,
+                type: "Fill-in",
+                text: "We ___ (not/see) that film yet.",
+                options: ["don't see", "didn't see", "haven't seen", "aren't seeing"],
+                correct: "haven't seen",
+                hint: "Signalwort: yet → bis jetzt (nicht)",
+                explanation: "'Yet' wird in verneinten Sätzen verwendet und bedeutet 'bis jetzt (noch nicht)'. Es ist ein Signalwort für das Present Perfect. Die Verneinung bilden wir mit haven't/hasn't + past participle."
+            },
+
+            // LEVEL 2: MITTELSCHWER (11-20)
+            {
+                id: 11,
+                type: "Fill-in",
+                text: "While I ___ (cook), my sister ___ (set) the table.",
+                options: ["was cooking / was setting", "cooked / set", "am cooking / is setting", "have cooked / has set"],
+                correct: "was cooking / was setting",
+                hint: "Signalwort: while → zwei gleichzeitige Handlungen",
+                explanation: "'While' zeigt zwei Handlungen, die gleichzeitig in der Vergangenheit abliefen. Beide Personen waren gleichzeitig beschäftigt. Dafür verwenden wir das Past Progressive für beide Handlungen: was/were + Verb-ing."
+            },
+            {
+                id: 12,
+                type: "Fill-in",
+                text: "I think it ___ (be) sunny tomorrow.",
+                options: ["is", "will be", "is going to be", "was"],
+                correct: "will be",
+                hint: "'I think' → Vorhersage/Vermutung",
+                explanation: "'I think' zeigt eine Vorhersage oder Vermutung über die Zukunft. Für spontane Vorhersagen und Meinungen über die Zukunft verwenden wir das Will-Future, nicht Going-to-Future."
+            },
+            {
+                id: 13,
+                type: "Fill-in",
+                text: "Have you ever ___ (be) to London?",
+                options: ["be", "been", "was", "are"],
+                correct: "been",
+                hint: "Signalwort: ever → Erfahrung im Leben",
+                explanation: "'Ever' fragt nach Erfahrungen im Leben (bis jetzt). Das ist Present Perfect. Die Form ist: Have/Has + you + past participle. 'Be' ist unregelmäßig: be → was/were → been. Also: 'Have you ever been...?'"
+            },
+            {
+                id: 14,
+                type: "Fill-in",
+                text: "They ___ (play) tennis at 5 pm yesterday.",
+                options: ["played", "were playing", "have played", "play"],
+                correct: "were playing",
+                hint: "Zeitpunkt in der Vergangenheit: at 5 pm yesterday",
+                explanation: "'At 5 pm yesterday' ist ein genauer Zeitpunkt in der Vergangenheit. Die Handlung war zu diesem Zeitpunkt im Gange. Dafür verwenden wir das Past Progressive (was/were + Verb-ing)."
+            },
+            {
+                id: 15,
+                type: "Fill-in",
+                text: "She ___ (already/do) her homework, so she can watch TV now.",
+                options: ["already does", "has already done", "already did", "is already doing"],
+                correct: "has already done",
+                hint: "Signalwort: already → schon erledigt",
+                explanation: "'Already' zeigt, dass etwas schon erledigt ist und Bezug zur Gegenwart hat ('can watch TV now'). Das ist Present Perfect. 'Already' steht zwischen has und dem past participle: has already done."
+            },
+            {
+                id: 16,
+                type: "Fill-in",
+                text: "I promise I ___ (help) you tomorrow.",
+                options: ["help", "will help", "am helping", "helped"],
+                correct: "will help",
+                hint: "Versprechen für die Zukunft",
+                explanation: "'Promise' zeigt ein Versprechen für die Zukunft. Für Versprechen, spontane Entscheidungen und Angebote verwenden wir das Will-Future (will + Grundform). 'I will help' drückt das Versprechen aus."
+            },
+            {
+                id: 17,
+                type: "Fill-in",
+                text: "How long ___ (you/learn) English?",
+                options: ["do you learn", "did you learn", "have you learned", "are you learning"],
+                correct: "have you learned",
+                hint: "'How long' → Zeitraum bis jetzt",
+                explanation: "'How long' fragt nach einem Zeitraum, der bis jetzt andauert. Die Person lernt immer noch Englisch. Dafür verwenden wir das Present Perfect: How long + have/has + subject + past participle."
+            },
+            {
+                id: 18,
+                type: "Fill-in",
+                text: "We ___ (move) to a new house next month.",
+                options: ["move", "moved", "are going to move", "have moved"],
+                correct: "are going to move",
+                hint: "Geplante Handlung: next month",
+                explanation: "'Next month' mit einem bereits gefassten Plan verwenden wir das Going-to-Future. Es zeigt, dass der Umzug schon geplant und entschieden ist, nicht nur eine spontane Idee. Form: am/is/are going to + Grundform."
+            },
+            {
+                id: 19,
+                type: "Fill-in",
+                text: "He ___ (never/eat) sushi before.",
+                options: ["never eats", "has never eaten", "never ate", "is never eating"],
+                correct: "has never eaten",
+                hint: "Signalwort: never ... before → Erfahrung",
+                explanation: "'Never...before' fragt nach Erfahrungen im Leben bis jetzt. Das ist Present Perfect. 'Never' steht zwischen has und dem past participle: has never eaten. Es bedeutet, dass er es noch nie in seinem Leben probiert hat."
+            },
+            {
+                id: 20,
+                type: "Fill-in",
+                text: "The train ___ (leave) at 6:30 every morning.",
+                options: ["leaves", "is leaving", "left", "has left"],
+                correct: "leaves",
+                hint: "Fahrplan / fester Zeitplan",
+                explanation: "Fahrpläne, Öffnungszeiten und feste Zeitpläne drücken wir mit dem Simple Present aus, auch wenn sie in der Zukunft liegen. 'The train leaves at 6:30' ist wie ein Fakt. Bei 3. Person Singular fügen wir -s hinzu."
+            },
+
+            // LEVEL 3: SCHWIERIG (21-30)
+            {
+                id: 21,
+                type: "Error Correction",
+                text: "Finde den Fehler: 'I am knowing him for many years.'",
+                options: ["I know him for many years.", "I have known him for many years.", "I knew him for many years.", "I am knowing him since many years."],
+                correct: "I have known him for many years.",
+                hint: "'Know' ist ein Verb, das kein Progressive bildet + 'for' = Zeitraum",
+                explanation: "Zwei Fehler: 1) 'Know' gehört zu den 'state verbs' (Zustandsverben) und wird NICHT im Progressive verwendet. 2) 'For many years' zeigt einen Zeitraum bis jetzt → Present Perfect. Richtig: 'I have known him for many years.'"
+            },
+            {
+                id: 22,
+                type: "Error Correction",
+                text: "Finde den Fehler: 'She has seen him yesterday.'",
+                options: ["She saw him yesterday.", "She has saw him yesterday.", "She sees him yesterday.", "She is seeing him yesterday."],
+                correct: "She saw him yesterday.",
+                hint: "'Yesterday' ist eine genaue Zeitangabe",
+                explanation: "'Yesterday' ist eine genaue Zeitangabe in der Vergangenheit. Present Perfect wird NICHT mit genauen Zeitangaben verwendet! Wir brauchen Simple Past. Richtig: 'She saw him yesterday.' (see → saw → seen)"
+            },
+            {
+                id: 23,
+                type: "Fill-in",
+                text: "By next Friday, I ___ (finish) all my exams.",
+                options: ["finish", "will finish", "will have finished", "am finishing"],
+                correct: "will have finished",
+                hint: "'By next Friday' → bis zu einem Zeitpunkt in der Zukunft abgeschlossen",
+                explanation: "'By next Friday' bedeutet 'bis nächsten Freitag'. Die Handlung wird zu diesem zukünftigen Zeitpunkt abgeschlossen sein. Dafür verwenden wir das Future Perfect (will have + past participle). Es zeigt eine abgeschlossene Handlung in der Zukunft."
+            },
+            {
+                id: 24,
+                type: "Fill-in",
+                text: "She ___ (work) here since 2018.",
+                options: ["works", "worked", "has worked", "is working"],
+                correct: "has worked",
+                hint: "Signalwort: since → Startpunkt bis jetzt",
+                explanation: "'Since 2018' zeigt den Startpunkt einer Handlung, die bis JETZT andauert. Sie arbeitet immer noch hier. 'Since' (Zeitpunkt) wird mit Present Perfect verwendet, im Gegensatz zu 'for' (Zeitraum). Form: has worked."
+            },
+            {
+                id: 25,
+                type: "Error Correction",
+                text: "Finde den Fehler: 'While he were sleeping, the phone rang.'",
+                options: ["While he was sleeping, the phone rang.", "While he slept, the phone rang.", "While he is sleeping, the phone rang.", "While he has slept, the phone rang."],
+                correct: "While he was sleeping, the phone rang.",
+                hint: "'He' braucht 'was', nicht 'were'",
+                explanation: "Fehler bei der Form von 'to be' im Past Progressive. 'He' ist 3. Person Singular und braucht 'was', nicht 'were'. (I/he/she/it = was; you/we/they = were). Richtig: 'While he was sleeping, the phone rang.'"
+            },
+            {
+                id: 26,
+                type: "Fill-in",
+                text: "Look at those dark clouds! It ___ (rain) soon.",
+                options: ["rains", "will rain", "is going to rain", "has rained"],
+                correct: "is going to rain",
+                hint: "'Look!' + sichtbarer Beweis → Going-to-Future",
+                explanation: "'Look at those dark clouds!' zeigt einen sichtbaren Beweis dafür, dass es gleich regnen wird. Für Vorhersagen mit sichtbarem Beweis verwenden wir Going-to-Future, nicht Will-Future. Form: is going to rain."
+            },
+            {
+                id: 27,
+                type: "Fill-in",
+                text: "I ___ (not/decide) yet what to wear to the party.",
+                options: ["don't decide", "didn't decide", "haven't decided", "am not deciding"],
+                correct: "haven't decided",
+                hint: "Signalwort: yet → bis jetzt noch nicht",
+                explanation: "'Yet' in verneinten Sätzen bedeutet 'bis jetzt noch nicht' und ist ein Signalwort für Present Perfect. Die Entscheidung steht noch aus. Verneinung: haven't/hasn't + past participle. Richtig: 'I haven't decided yet.'"
+            },
+            {
+                id: 28,
+                type: "Fill-in",
+                text: "After he ___ (eat) dinner, he went for a walk.",
+                options: ["ate", "had eaten", "has eaten", "was eating"],
+                correct: "had eaten",
+                hint: "Handlung VOR einer anderen Vergangenheit → Past Perfect",
+                explanation: "Das Abendessen war VOR dem Spaziergang fertig. Wenn eine Handlung in der Vergangenheit VOR einer anderen liegt, verwenden wir Past Perfect (had + past participle) für die erste Handlung. 'Had eaten' war vor 'went' abgeschlossen."
+            },
+            {
+                id: 29,
+                type: "Error Correction",
+                text: "Finde den Fehler: 'I am living in this city since 2020.'",
+                options: ["I live in this city since 2020.", "I have been living in this city since 2020.", "I lived in this city since 2020.", "I was living in this city since 2020."],
+                correct: "I have been living in this city since 2020.",
+                hint: "'Since 2020' → Zeitraum bis jetzt",
+                explanation: "'Since 2020' zeigt, dass die Handlung damals begann und JETZT noch andauert. Dafür verwenden wir Present Perfect (Continuous). Richtig: 'I have been living...' oder 'I have lived...' - beide Formen sind möglich."
+            },
+            {
+                id: 30,
+                type: "Fill-in",
+                text: "If you heat water to 100°C, it ___ (boil).",
+                options: ["boils", "will boil", "is boiling", "has boiled"],
+                correct: "boils",
+                hint: "Wissenschaftliche Tatsache / Naturgesetz",
+                explanation: "Dies ist eine wissenschaftliche Tatsache oder ein Naturgesetz, das immer gilt. Für solche allgemeinen Wahrheiten verwenden wir Simple Present, auch in If-Sätzen (Type 0 Conditional). 'Water boils' bei 100°C - das ist immer so."
+            }
+        ];
+
+        let isChecked = false;
+        let answeredQuestions = 0;
+
+        // Generate questions on page load
+        window.onload = function() {
+            generateQuestions();
+        };
+
+        function generateQuestions() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+
+            questions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                questionDiv.id = `question-${q.id}`;
+
+                const questionHTML = `
+                    <div class="question-header">
+                        <div class="question-number">Aufgabe ${q.id} von 30</div>
+                        <div class="question-type">${q.type}</div>
+                    </div>
+                    <div class="question-text">${q.text}</div>
+                    ${q.hint ? `<div class="hint">💡 Tipp: ${q.hint}</div>` : ''}
+                    <div class="options">
+                        ${q.options.map(option => `
+                            <div class="option">
+                                <input type="radio" 
+                                       id="q${q.id}-${option.replace(/[^a-zA-Z0-9]/g, '-')}" 
+                                       name="q${q.id}" 
+                                       value="${option}"
+                                       onchange="updateProgress()">
+                                <label for="q${q.id}-${option.replace(/[^a-zA-Z0-9]/g, '-')}">${option}</label>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="feedback" id="feedback-${q.id}"></div>
+                `;
+
+                questionDiv.innerHTML = questionHTML;
+                container.appendChild(questionDiv);
+            });
+        }
+
+        function updateProgress() {
+            if (isChecked) return;
+
+            answeredQuestions = questions.filter(q => 
+                document.querySelector(`input[name="q${q.id}"]:checked`)
+            ).length;
+
+            const percentage = Math.round((answeredQuestions / questions.length) * 100);
+            
+            document.getElementById('progress-text').textContent = 
+                `Beantwortet: ${answeredQuestions} von ${questions.length}`;
+            document.getElementById('progress-fill').style.width = `${percentage}%`;
+            document.getElementById('progress-fill').textContent = `${percentage}%`;
+        }
+
+        function checkAnswers() {
+            if (isChecked) {
+                return;
+            }
+
+            let correctCount = 0;
+            answeredQuestions = 0;
+
+            questions.forEach(q => {
+                const selected = document.querySelector(`input[name="q${q.id}"]:checked`);
+                const questionDiv = document.getElementById(`question-${q.id}`);
+                const feedbackDiv = document.getElementById(`feedback-${q.id}`);
+
+                if (selected) {
+                    answeredQuestions++;
+                    const userAnswer = selected.value;
+                    const isCorrect = userAnswer === q.correct;
+
+                    if (isCorrect) {
+                        correctCount++;
+                        questionDiv.classList.add('correct');
+                        feedbackDiv.className = 'feedback correct show';
+                        feedbackDiv.innerHTML = `
+                            <strong>✓ Richtig! Super gemacht!</strong>
+                            <div class="explanation">${q.explanation}</div>
+                        `;
+                    } else {
+                        questionDiv.classList.add('incorrect');
+                        feedbackDiv.className = 'feedback incorrect show';
+                        feedbackDiv.innerHTML = `
+                            <strong>✗ Leider falsch!</strong>
+                            Richtige Antwort: <strong>${q.correct}</strong>
+                            <div class="explanation">${q.explanation}</div>
+                        `;
+
+                        // Mark correct answer
+                        q.options.forEach(option => {
+                            if (option === q.correct) {
+                                const correctLabel = document.querySelector(`label[for="q${q.id}-${option.replace(/[^a-zA-Z0-9]/g, '-')}"]`);
+                                correctLabel.classList.add('correct-answer');
+                            }
+                        });
+                    }
+                }
+            });
+
+            if (answeredQuestions < questions.length) {
+                alert(`Bitte beantworte alle ${questions.length} Fragen!\nDu hast erst ${answeredQuestions} von ${questions.length} Fragen beantwortet.`);
+                // Clean up
+                questions.forEach(q => {
+                    const questionDiv = document.getElementById(`question-${q.id}`);
+                    const feedbackDiv = document.getElementById(`feedback-${q.id}`);
+                    questionDiv.classList.remove('correct', 'incorrect');
+                    feedbackDiv.className = 'feedback';
+                    feedbackDiv.innerHTML = '';
+                    
+                    const labels = questionDiv.querySelectorAll('label');
+                    labels.forEach(label => label.classList.remove('correct-answer'));
+                });
+                return;
+            }
+
+            isChecked = true;
+            document.getElementById('check-btn').disabled = true;
+
+            // Update score display
+            document.getElementById('score-text').textContent = `Punkte: ${correctCount} / ${questions.length}`;
+
+            // Show results
+            showResults(correctCount, questions.length - correctCount);
+
+            // Scroll to results
+            setTimeout(() => {
+                document.getElementById('result-box').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 300);
+        }
+
+        function showResults(correct, incorrect) {
+            const resultBox = document.getElementById('result-box');
+            const percentage = Math.round((correct / questions.length) * 100);
+
+            document.getElementById('correct-count').textContent = correct;
+            document.getElementById('incorrect-count').textContent = incorrect;
+            document.getElementById('percentage').textContent = `${percentage}%`;
+            
+            document.getElementById('result-fill').style.width = `${percentage}%`;
+            document.getElementById('result-fill').textContent = `${percentage}%`;
+
+            // Rating and emoji
+            let rating, emoji;
+            if (percentage >= 95) {
+                rating = "🌟 PERFEKT! Du bist ein Zeitformen-Meister!";
+                emoji = "🏆";
+            } else if (percentage >= 85) {
+                rating = "🎉 Excellent! Hervorragend gemacht!";
+                emoji = "🎉";
+            } else if (percentage >= 75) {
+                rating = "👍 Very good! Sehr gut!";
+                emoji = "😊";
+            } else if (percentage >= 65) {
+                rating = "👌 Good! Das ist schon ganz gut!";
+                emoji = "🙂";
+            } else if (percentage >= 50) {
+                rating = "📚 Okay! Übe noch ein bisschen weiter!";
+                emoji = "😐";
+            } else {
+                rating = "💪 Keep practicing! Nicht aufgeben!";
+                emoji = "📖";
+            }
+
+            document.getElementById('rating').textContent = rating;
+            document.getElementById('result-emoji').textContent = emoji;
+            resultBox.classList.add('show');
+        }
+
+        function resetQuiz() {
+            isChecked = false;
+            answeredQuestions = 0;
+            document.getElementById('check-btn').disabled = false;
+
+            // Reset progress
+            updateProgress();
+            document.getElementById('score-text').textContent = 'Punkte: 0';
+
+            // Clear all selections and styling
+            questions.forEach(q => {
+                const questionDiv = document.getElementById(`question-${q.id}`);
+                const feedbackDiv = document.getElementById(`feedback-${q.id}`);
+                const radios = document.querySelectorAll(`input[name="q${q.id}"]`);
+
+                questionDiv.classList.remove('correct', 'incorrect');
+                feedbackDiv.className = 'feedback';
+                feedbackDiv.innerHTML = '';
+
+                radios.forEach(radio => {
+                    radio.checked = false;
+                });
+
+                const labels = questionDiv.querySelectorAll('label');
+                labels.forEach(label => label.classList.remove('correct-answer'));
+            });
+
+            // Hide results
+            document.getElementById('result-box').classList.remove('show');
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
